@@ -1,131 +1,143 @@
-/* Count Items left */
+/* =========================
+   STATE
+========================= */
+let todos = [];
+let currentFilter = "all";
+
+/* =========================
+   DOM REFERENCES
+========================= */
+const todoList = document.querySelector(".todos ul");
+const itemInput = document.getElementById("todo-input");
+const addButton = document.querySelector(".todo-input button");
 const itemCount = document.querySelector(".count span");
-const mobCount = document.querySelector(".mob-count span");
-
-itemCount.innerText = document.querySelectorAll(".list").length;
-mobCount.innerText = document.querySelectorAll(".list").length;
-
-/* Change Theme */
+const clearButton = document.querySelector(".clear");
 const themeIcon = document.querySelector(".theme");
 
-themeIcon.addEventListener("click", () => {
-  document.body.classList.toggle("light");
-  if (document.body.classList.contains("light")) {
-    themeIcon.src = "images/icon-moon.svg";
-  } else {
-    themeIcon.src = "images/icon-sun.svg";
-  }
-});
+/* =========================
+   RENDERING
+========================= */
+function renderTodos() {
+  todoList.innerHTML = "";
 
-/*Add items */
-const addButton = document.querySelector(".todo-input button");
-const itemInput = document.getElementById("todo-input");
-const todo = document.querySelector(".todos ul");
-const itemID = document.querySelector('.filters input[type="radio"]:checked');
+  todos.forEach((todo) => {
+    if (
+      (currentFilter === "active" && todo.completed) ||
+      (currentFilter === "completed" && !todo.completed)
+    ) {
+      return;
+    }
+
+    const li = document.createElement("li");
+    li.dataset.id = todo.id;
+
+    if (todo.completed) {
+      li.classList.add("completed");
+    }
+
+    li.innerHTML = `
+      <label class="list">
+        <input type="checkbox" ${todo.completed ? "checked" : ""} />
+        <span class="text">${todo.text}</span>
+      </label>
+      <span class="remove"></span>
+    `;
+
+    todoList.appendChild(li);
+  });
+
+  updateCount();
+}
+
+function updateCount() {
+  const activeCount = todos.filter((todo) => !todo.completed).length;
+  itemCount.innerText = activeCount;
+}
+
+/* =========================
+   ADD TODO
+========================= */
+function addItem(text) {
+  todos.push({
+    id: Date.now(),
+    text,
+    completed: false,
+  });
+
+  renderTodos();
+}
 
 addButton.addEventListener("click", () => {
-  if (itemInput.value.length > 0) {
-    addItems(itemInput.value);
+  if (itemInput.value.trim()) {
+    addItem(itemInput.value.trim());
     itemInput.value = "";
   }
 });
 
-itemInput.addEventListener("keypress", (event) => {
-  if (event.charCode === 13 && itemInput.value.length > 0) {
-    addItems(itemInput.value);
+itemInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && itemInput.value.trim()) {
+    addItem(itemInput.value.trim());
     itemInput.value = "";
   }
 });
 
-function addItems(text) {
-  const item = document.createElement("li");
-  item.innerHTML = `
-    <label class="list">
-    <input class="checkbox" type="checkbox"> 
-    <span class="text">${text}</span>
-    </label>
-    <span class="remove"></span>
-    `;
-  if (itemID.id === "completed") {
-    item.classList.add("hidden");
-  }
-  todo.append(item);
-  updateCount(1);
-}
-
-function updateCount(num) {
-  itemCount.innerText = +itemCount.innerText + num;
-}
-
-/*remove items */
-function removeItems(item) {
-  item.remove();
-  updateCount(-1);
-}
-
-todo.addEventListener("click", (event) => {
+/* =========================
+   TOGGLE & REMOVE
+========================= */
+todoList.addEventListener("click", (event) => {
   if (event.target.classList.contains("remove")) {
-    removeItems(event.target.parentElement);
+    const li = event.target.closest("li");
+    const id = Number(li.dataset.id);
+
+    todos = todos.filter((todo) => todo.id !== id);
+    renderTodos();
   }
 });
 
-/*Filters */
+todoList.addEventListener("change", (event) => {
+  if (event.target.type === "checkbox") {
+    const li = event.target.closest("li");
+    const id = Number(li.dataset.id);
+
+    const todo = todos.find((t) => t.id === id);
+    todo.completed = event.target.checked;
+
+    renderTodos();
+  }
+});
+
+/* =========================
+   FILTERS
+========================= */
 document.querySelectorAll(".filters input").forEach((radio) => {
   radio.addEventListener("change", (event) => {
-    filterTodo(event.target.id);
+    currentFilter = event.target.id;
+    renderTodos();
   });
 });
 
-function filterTodo(id) {
-  const allItems = document.querySelectorAll("li");
-
-  switch (id) {
-    case "all":
-      allItems.forEach((item) => {
-        item.classList.remove("hidden");
-      });
-      break;
-    case "active":
-      allItems.forEach((item) => {
-        if (item.querySelector("input").checked) {
-          item.classList.add("hidden");
-        } else {
-          item.classList.remove("hidden");
-        }
-      });
-      break;
-    default:
-      allItems.forEach((item) => {
-        if (item.querySelector("input").checked) {
-          item.classList.remove("hidden");
-        } else {
-          item.classList.add("hidden");
-        }
-      });
-      break;
-  }
+/* =========================
+   CLEAR COMPLETED
+========================= */
+function clearCompleted() {
+  todos = todos.filter((todo) => !todo.completed);
+  renderTodos();
 }
 
-/*clear items */
-const clear = document.querySelector(".clear");
-const mobClear = document.querySelector(".mob-clear");
+clearButton.addEventListener("click", clearCompleted);
 
-clear.addEventListener("click", () => {
-  const itemChecked = document.querySelectorAll(
-    '.list input[type="checkbox"]:checked',
-  );
-  itemChecked.forEach((item) => {
-    removeItems(item.closest("li"));
-  });
-});
-mobClear.addEventListener("click", () => {
-  const itemChecked = document.querySelectorAll(
-    '.list input[type="checkbox"]:checked',
-  );
-  itemChecked.forEach((item) => {
-    removeItems(item.closest("li"));
-  });
+/* =========================
+   THEME TOGGLE
+========================= */
+themeIcon.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+
+  themeIcon.src = document.body.classList.contains("light")
+    ? "images/icon-moon.svg"
+    : "images/icon-sun.svg";
 });
 
-/*reorder list */
-Sortable.create(simpleList);
+/* =========================
+   DRAG & DROP
+========================= */
+Sortable.create(todoList);

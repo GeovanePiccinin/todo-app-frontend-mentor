@@ -14,7 +14,7 @@ li {
 }
 
 .background {
-  background: url("images/bg-desktop-dark.jpg") no-repeat;
+  background: url("../images/bg-desktop-dark.jpg") no-repeat;
   background-size: cover;
   width: 100vw;
   height: 40vh;
@@ -112,9 +112,7 @@ label {
   display: flex;
   justify-content: space-between;
 }
-ul li.hidden {
-  display: none;
-}
+
 .todos input {
   -webkit-appearance: none;
   border: 1px solid hsl(234, 11%, 52%);
@@ -126,18 +124,18 @@ ul li.hidden {
 }
 .todos input:checked {
   background:
-    url("images/icon-check.svg"),
+    url("../images/icon-check.svg"),
     linear-gradient(to right, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
   background-repeat: no-repeat;
   background-position: center;
   border: none;
 }
-.todos input:checked ~ .text {
+li.completed .text {
   text-decoration: line-through;
   color: hsl(234, 11%, 52%);
 }
 .remove {
-  background: url("images/icon-cross.svg") no-repeat;
+  background: url("../images/icon-cross.svg") no-repeat;
   width: 15px;
   height: 15px;
   cursor: pointer;
@@ -169,7 +167,7 @@ body.light {
   background-color: hsl(236, 33%, 92%);
 }
 body.light .background {
-  background: url("images/bg-desktop-light.jpg") no-repeat;
+  background: url("../images/bg-desktop-light.jpg") no-repeat;
   background-size: cover;
   width: 100vw;
   height: 40vh;
@@ -192,10 +190,7 @@ body.light .todos ul li {
 body.light .todos input {
   border: 1px solid hsl(233, 11%, 84%);
 }
-body.light .todos input:checked ~ .text {
-  text-decoration: line-through;
-  color: hsl(233, 11%, 84%);
-}
+
 body.light .footer {
   background-color: hsl(0, 0%, 98%);
   color: hsl(236, 9%, 61%);
@@ -206,16 +201,14 @@ body.light .filters label:hover {
 body.light .clear:hover {
   color: hsl(235, 19%, 35%);
 }
-.mob {
-  display: none;
-}
+
 @media (max-width: 600px) {
   .clear,
   .count {
     display: none;
   }
   .background {
-    background: url("images/bg-mobile-dark.jpg") no-repeat;
+    background: url("../images/bg-mobile-dark.jpg") no-repeat;
     background-size: cover;
     height: 35vh;
   }
@@ -232,33 +225,33 @@ body.light .clear:hover {
     border-radius: 8px;
     margin-top: 20px;
   }
-  .mob {
-    color: hsl(233, 14%, 35%);
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    background-color: hsl(235, 24%, 19%);
-    height: 50px;
-    font-size: 1rem;
-    color: hsl(234, 11%, 52%);
-    padding: 15px;
-    border-radius: 0 0 8px 8px;
-  }
-  .mob-clear {
-    cursor: pointer;
-  }
-  .mob-clear:hover {
-    color: hsl(236, 33%, 92%);
-  }
-  body.light .mob {
+
+  body.light {
     background-color: hsl(0, 0%, 98%);
     color: hsl(236, 9%, 61%);
   }
   body.light .background {
-    background: url("images/bg-mobile-light.jpg") no-repeat;
+    background: url("../images/bg-mobile-light.jpg") no-repeat;
     background-size: cover;
   }
-  body.light .mob-clear:hover {
+  body.light {
     color: hsl(235, 19%, 35%);
+  }
+  .footer {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 15px;
+  }
+
+  .count {
+    grid-column: 1;
+  }
+
+  .clear {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  .filters {
+    grid-column: 1 / -1;
   }
 }
