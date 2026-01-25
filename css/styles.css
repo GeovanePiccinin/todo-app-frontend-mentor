@@ -14,7 +14,7 @@ li {
 }
 
 .background {
-  background: url("images/bg-desktop-dark.jpg") no-repeat;
+  background: url("../images/bg-desktop-dark.jpg") no-repeat;
   background-size: cover;
   width: 100vw;
   height: 40vh;
@@ -116,7 +116,6 @@ ul li.hidden {
   display: none;
 }
 .todos input {
-  -webkit-appearance: none;
   border: 1px solid hsl(234, 11%, 52%);
   height: 20px;
   width: 20px;
@@ -126,7 +125,7 @@ ul li.hidden {
 }
 .todos input:checked {
   background:
-    url("images/icon-check.svg"),
+    url("../images/icon-check.svg"),
     linear-gradient(to right, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
   background-repeat: no-repeat;
   background-position: center;
@@ -137,7 +136,7 @@ ul li.hidden {
   color: hsl(234, 11%, 52%);
 }
 .remove {
-  background: url("images/icon-cross.svg") no-repeat;
+  background: url("../images/icon-cross.svg") no-repeat;
   width: 15px;
   height: 15px;
   cursor: pointer;
@@ -169,7 +168,7 @@ body.light {
   background-color: hsl(236, 33%, 92%);
 }
 body.light .background {
-  background: url("images/bg-desktop-light.jpg") no-repeat;
+  background: url("../images/bg-desktop-light.jpg") no-repeat;
   background-size: cover;
   width: 100vw;
   height: 40vh;
@@ -215,7 +214,7 @@ body.light .clear:hover {
     display: none;
   }
   .background {
-    background: url("images/bg-mobile-dark.jpg") no-repeat;
+    background: url("../images/bg-mobile-dark.jpg") no-repeat;
     background-size: cover;
     height: 35vh;
   }
@@ -255,7 +254,7 @@ body.light .clear:hover {
     color: hsl(236, 9%, 61%);
   }
   body.light .background {
-    background: url("images/bg-mobile-light.jpg") no-repeat;
+    background: url("../images/bg-mobile-light.jpg") no-repeat;
     background-size: cover;
   }
   body.light .mob-clear:hover {
