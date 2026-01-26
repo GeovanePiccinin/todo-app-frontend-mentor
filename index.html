@@ -1,70 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- displays site properly based on user's device -->
 
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./images/favicon-32x32.png"
-    />
-
-    <title>Frontend Mentor | Todo app</title>
+    <title>Todo App</title>
 
     <link rel="preconnect" href="https://fonts.gstatic.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap"
       rel="stylesheet"
     />
+
+    <link rel="stylesheet" href="./css/normalize.css" />
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
+
   <body>
-    <div class="background"></div>
-    <div class="wrapper">
-      <div class="header">
-        <h1>todo</h1>
-        <img class="theme" src="images/icon-sun.svg" alt="theme-icon" />
-      </div>
-      <div class="todo-input">
-        <button></button>
+    <header class="app-bg"></header>
+
+    <main class="todo">
+      <header class="todo__header">
+        <h1 class="todo__title">TODO</h1>
+        <button class="todo__theme-toggle" aria-label="Toggle theme"></button>
+      </header>
+
+      <form class="todo__input" id="todo-form">
         <input
-          name="todo-input"
-          id="todo-input"
-          aria-label="todo-input"
           type="text"
+          id="todo-input"
+          class="todo__input-field"
           placeholder="Create a new todo..."
         />
-      </div>
-      <div class="todos">
-        <ul id="simpleList"></ul>
-      </div>
+      </form>
 
-      <div class="footer">
-        <div class="count"><span></span> items left</div>
-        <div class="filters">
-          <label>
-            <input type="radio" name="filter" id="all" checked />
-            <span>All</span>
-          </label>
-          <label>
-            <input type="radio" name="filter" id="active" />
-            <span>Active</span>
-          </label>
-          <label>
-            <input type="radio" name="filter" id="completed" />
-            <span>Completed</span>
-          </label>
+      <ul class="todo__list" id="todo-list"></ul>
+
+      <footer class="todo__footer">
+        <span class="todo__count">
+          <span id="todo-count">0</span> items left
+        </span>
+
+        <div class="todo__filters">
+          <button data-filter="all" class="todo__filter todo__filter--active">
+            All
+          </button>
+          <button data-filter="active" class="todo__filter">Active</button>
+          <button data-filter="completed" class="todo__filter">
+            Completed
+          </button>
         </div>
-        <div class="clear">Clear Completed</div>
-      </div>
-      <div class="dragdrop">
-        <p>Drag and drop to reorder list</p>
-      </div>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
+        <button class="todo__clear" id="clear-completed">
+          Clear Completed
+        </button>
+      </footer>
+
+      <p class="todo__hint">Drag and drop to reorder list</p>
+    </main>
+
     <script src="./js/script.js"></script>
   </body>
 </html>
