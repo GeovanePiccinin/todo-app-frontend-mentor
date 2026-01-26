@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { useAuth } from "../auth/useAuth";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -19,43 +19,61 @@ export default function LoginPage() {
     try {
       await login(email, password);
       navigate("/");
-    } catch (err) {
-      console.log(err);
+    } catch {
       setError("Invalid email or password");
     } finally {
       setLoading(false);
     }
   }
+
   return (
-    <main style={{ padding: "2rem" }}>
-      <h1>Login</h1>
-      <form onSubmit={handleSubmit}>
-        <div>
+    <main className="page">
+      <div className="card" style={{ width: "100%", maxWidth: 360 }}>
+        <h1
+          style={{
+            fontSize: "1.5rem",
+            fontWeight: 700,
+            marginBottom: "1.5rem",
+          }}
+        >
+          Login
+        </h1>
+
+        <form onSubmit={handleSubmit} style={{ display: "grid", gap: "1rem" }}>
           <input
+            className="input"
             type="email"
-            placeholder="email"
+            placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-        </div>
-        <div>
+
           <input
+            className="input"
             type="password"
-            placeholder="password"
+            placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            required
           />
-        </div>
-        <button type="submit" disabled={loading}>
-          {loading ? "logging in..." : "Login"}
-        </button>
-        {error && <p style={{ color: "red" }}>{error}</p>}
-      </form>
-      <p>
-        Test credentials <br />
-        <strong>teste@email.com / teste123456</strong>
-      </p>
+
+          <button className="btn btn-primary" disabled={loading}>
+            {loading ? "Logging in..." : "Login"}
+          </button>
+
+          {error && <p className="text-danger">{error}</p>}
+        </form>
+
+        <p
+          className="text-muted"
+          style={{ marginTop: "1.5rem", fontSize: "0.875rem" }}
+        >
+          Test credentials:
+          <br />
+          <strong>admin@test.com / 123</strong>
+        </p>
+      </div>
     </main>
   );
 }

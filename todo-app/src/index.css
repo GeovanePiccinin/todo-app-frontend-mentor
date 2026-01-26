@@ -1,1 +1,97 @@
+/* =========================
+   TAILWIND ENTRY (v4)
+   ========================= */
+
 @import "tailwindcss";
+
+/* =========================
+   DESIGN TOKENS
+   ========================= */
+
+:root {
+  --color-bg: hsl(236, 33%, 92%);
+  --color-surface: hsl(0, 0%, 98%);
+  --color-text: hsl(235, 19%, 35%);
+  --color-muted: hsl(236, 9%, 61%);
+  --color-primary: hsl(220, 98%, 61%);
+  --color-danger: hsl(0, 70%, 55%);
+}
+
+.dark {
+  --color-bg: hsl(235, 21%, 11%);
+  --color-surface: hsl(235, 24%, 19%);
+  --color-text: hsl(234, 39%, 85%);
+  --color-muted: hsl(234, 11%, 52%);
+  --color-primary: hsl(220, 98%, 61%);
+  --color-danger: hsl(0, 70%, 55%);
+}
+
+/* =========================
+   BASE STYLES
+   ========================= */
+
+html,
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+}
+
+/* =========================
+   COMPONENT CLASSES
+   ========================= */
+
+.card {
+  background-color: var(--color-surface);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-muted);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+.text-danger {
+  color: var(--color-danger);
+}
