@@ -27,21 +27,13 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="page">
-      <div className="card" style={{ width: "100%", maxWidth: 360 }}>
-        <h1
-          style={{
-            fontSize: "1.5rem",
-            fontWeight: 700,
-            marginBottom: "1.5rem",
-          }}
-        >
-          Login
-        </h1>
+    <main className="relative z-10 flex min-h-screen items-center justify-center px-4">
+      <div className="w-full max-w-sm rounded-lg bg-(--color-surface) p-6 shadow-lg">
+        <h1 className="mb-6 text-2xl font-bold">Login</h1>
 
-        <form onSubmit={handleSubmit} style={{ display: "grid", gap: "1rem" }}>
+        <form onSubmit={handleSubmit} className="space-y-4">
           <input
-            className="input"
+            className="w-full rounded-md border border-(--color-muted) bg-transparent px-4 py-2"
             type="email"
             placeholder="Email"
             value={email}
@@ -50,7 +42,7 @@ export default function LoginPage() {
           />
 
           <input
-            className="input"
+            className="w-full rounded-md border border-(--color-muted) bg-transparent px-4 py-2"
             type="password"
             placeholder="Password"
             value={password}
@@ -58,17 +50,17 @@ export default function LoginPage() {
             required
           />
 
-          <button className="btn btn-primary" disabled={loading}>
+          <button
+            className="w-full rounded-md bg-(--color-primary) py-2 font-semibold text-white disabled:opacity-60"
+            disabled={loading}
+          >
             {loading ? "Logging in..." : "Login"}
           </button>
 
-          {error && <p className="text-danger">{error}</p>}
+          {error && <p className="text-sm text-red-500">{error}</p>}
         </form>
 
-        <p
-          className="text-muted"
-          style={{ marginTop: "1.5rem", fontSize: "0.875rem" }}
-        >
+        <p className="mt-6 text-sm text-(--color-muted)">
           Test credentials:
           <br />
           <strong>admin@test.com / 123</strong>

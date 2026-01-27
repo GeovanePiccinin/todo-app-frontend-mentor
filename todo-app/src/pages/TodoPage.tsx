@@ -1,4 +1,8 @@
-import { useState } from "react";
+import { TodoHeader } from "../components/TodoHeader";
+import { TodoInput } from "../components/TodoInput";
+import { TodoList } from "../components/TodoList";
+import { TodoFooter } from "../components/TodoFooter";
+import { FilterBar } from "../components/FilterBar";
 import { useTodos } from "../todos/useTodos";
 
 export default function TodoPage() {
@@ -10,97 +14,31 @@ export default function TodoPage() {
     clearCompleted,
     setFilter,
     filter,
-    isLoading,
   } = useTodos();
 
-  const [text, setText] = useState("");
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!text.trim()) return;
-    await addTodo(text.trim());
-    setText("");
-  }
-
-  if (isLoading) {
-    return <p className="page">Loading…</p>;
-  }
-
   return (
-    <main className="page">
-      <div className="card" style={{ width: "100%", maxWidth: 500 }}>
-        <form
-          onSubmit={handleSubmit}
-          style={{ display: "flex", gap: "0.5rem" }}
-        >
-          <input
-            className="input"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Create a new todo…"
-          />
-          <button className="btn btn-primary">Add</button>
-        </form>
+    <main className="relative z-10 flex justify-center px-4">
+      <div className="w-full max-w-135 mt-20 space-y-6">
+        <TodoHeader />
 
-        <ul style={{ marginTop: "1rem", display: "grid", gap: "0.5rem" }}>
-          {filteredTodos.map((todo) => (
-            <li
-              key={todo.id}
-              className="card"
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            >
-              <label style={{ display: "flex", gap: "0.5rem" }}>
-                <input
-                  type="checkbox"
-                  checked={todo.completed}
-                  onChange={() => toggleTodo(todo.id)}
-                />
-                <span
-                  style={{
-                    textDecoration: todo.completed ? "line-through" : "none",
-                  }}
-                >
-                  {todo.text}
-                </span>
-              </label>
+        <TodoInput onAdd={addTodo} />
 
-              <button
-                className="btn text-danger"
-                onClick={() => deleteTodo(todo.id)}
-              >
-                ✕
-              </button>
-            </li>
-          ))}
-        </ul>
+        <TodoList
+          todos={filteredTodos}
+          onToggle={toggleTodo}
+          onDelete={deleteTodo}
+        />
 
-        <footer
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            marginTop: "1rem",
-          }}
-        >
-          <div style={{ display: "flex", gap: "0.5rem" }}>
-            {(["all", "active", "completed"] as const).map((f) => (
-              <button
-                key={f}
-                className={`btn ${filter === f ? "btn-primary" : ""}`}
-                onClick={() => setFilter(f)}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
+        <TodoFooter
+          itemsLeft={filteredTodos.filter((t) => !t.completed).length}
+          onClearCompleted={clearCompleted}
+        />
 
-          <button className="btn" onClick={clearCompleted}>
-            Clear completed
-          </button>
-        </footer>
+        <FilterBar value={filter} onChange={setFilter} />
+
+        <p className="text-center text-sm text-(--color-muted)">
+          Drag and drop to reorder list
+        </p>
       </div>
     </main>
   );

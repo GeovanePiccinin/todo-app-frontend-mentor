@@ -1,15 +1,27 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
-import LoginPage from "../pages/LoginPage";
-import TodoPage from "../pages/TodoPage";
+import { lazy, Suspense } from "react";
 import { ProtectedRoute } from "./ProtectedRoute";
+import { PageLoader } from "./PageLoader";
+
+const LoginPage = lazy(() => import("../pages/LoginPage"));
+const TodoPage = lazy(() => import("../pages/TodoPage"));
 
 export const router = createBrowserRouter([
-  { path: "/login", element: <LoginPage /> },
+  {
+    path: "/login",
+    element: (
+      <Suspense fallback={<PageLoader />}>
+        <LoginPage />
+      </Suspense>
+    ),
+  },
   {
     path: "/",
     element: (
       <ProtectedRoute>
-        <TodoPage />
+        <Suspense fallback={<PageLoader />}>
+          <TodoPage />
+        </Suspense>
       </ProtectedRoute>
     ),
   },
