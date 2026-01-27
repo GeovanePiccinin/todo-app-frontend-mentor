@@ -1,7 +1,6 @@
 import { TodoHeader } from "../components/TodoHeader";
 import { TodoInput } from "../components/TodoInput";
 import { TodoList } from "../components/TodoList";
-import { TodoFooter } from "../components/TodoFooter";
 import { FilterBar } from "../components/FilterBar";
 import { useTodos } from "../todos/useTodos";
 
@@ -25,12 +24,11 @@ export default function TodoPage() {
 
         <TodoList
           todos={filteredTodos}
+          itemsLeft={filteredTodos.filter((t) => !t.completed).length}
+          filter={filter}
+          onFilterChange={setFilter}
           onToggle={toggleTodo}
           onDelete={deleteTodo}
-        />
-
-        <TodoFooter
-          itemsLeft={filteredTodos.filter((t) => !t.completed).length}
           onClearCompleted={clearCompleted}
         />
 
