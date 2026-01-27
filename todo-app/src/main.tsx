@@ -1,14 +1,18 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import React from "react";
+import ReactDOM from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
-import { router } from "./app/router.tsx";
-import { AppProviders } from "./app/providers.tsx";
-import "./index.css";
+import { AuthProvider } from "./auth/AuthProvider";
+import { TodoProvider } from "./todos/TodoProvider";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <AppProviders>
-      <RouterProvider router={router} />
-    </AppProviders>
-  </StrictMode>,
+import "./index.css";
+import { router } from "./app/router";
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <AuthProvider>
+      <TodoProvider>
+        <RouterProvider router={router} />
+      </TodoProvider>
+    </AuthProvider>
+  </React.StrictMode>,
 );
