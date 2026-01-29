@@ -1,95 +1,111 @@
-import { screen } from "@testing-library/react";
+import { screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "../../tests/renderWithProviders";
 
 test("user can add and complete a todo", async () => {
-  renderWithProviders();
+  renderWithProviders({ route: "/", authenticated: true });
 
   const input = await screen.findByPlaceholderText(/create a new todo/i);
   await userEvent.type(input, "Write tests{enter}");
 
-  expect(await screen.findByText("Write tests")).toBeInTheDocument();
+  const todoText = await screen.findByText("Write tests");
+  const todoItem = todoText.closest("li")!;
+  const toggle = within(todoItem).getByLabelText("Toggle todo");
 
-  const checkbox = screen.getByRole("checkbox");
-  await userEvent.click(checkbox);
+  await userEvent.click(toggle);
 
-  expect(screen.getByText("Write tests")).toHaveStyle(
-    "text-decoration: line-through",
-  );
+  await waitFor(() => {
+    expect(todoText).toHaveClass("line-through");
+  });
 });
 
 test("user can filter todos by status", async () => {
-  renderWithProviders();
+  renderWithProviders({ route: "/", authenticated: true });
 
   const input = await screen.findByPlaceholderText(/create a new todo/i);
 
+  // Add Active task
   await userEvent.type(input, "Active task{enter}");
+  await screen.findByText("Active task");
+
+  // Add Completed task
   await userEvent.type(input, "Completed task{enter}");
+  await screen.findByText("Completed task");
 
-  const checkboxes = await screen.findAllByRole("checkbox");
-  await userEvent.click(checkboxes[1]); // mark second as completed
+  // Toggle second todo
+  const completedTodo = await screen.findByText("Completed task");
+  const completedItem = completedTodo.closest("li")!;
+  const toggle = within(completedItem).getByLabelText("Toggle todo");
 
-  // Filter: Active
-  await userEvent.click(screen.getByRole("button", { name: /active/i }));
+  await userEvent.click(toggle);
 
-  expect(screen.getByText("Active task")).toBeInTheDocument();
-  expect(screen.queryByText("Completed task")).not.toBeInTheDocument();
+  // 🔑 WAIT for toggle to be reflected
+  await waitFor(() => {
+    expect(screen.getByText("Completed task")).toHaveClass("line-through");
+  });
 
-  // Filter: Completed
-  await userEvent.click(screen.getByRole("button", { name: /completed/i }));
+  // Filter active
+  await userEvent.click(screen.getByRole("button", { name: /^active$/i }));
 
-  expect(screen.getByText("Completed task")).toBeInTheDocument();
-  expect(screen.queryByText("Active task")).not.toBeInTheDocument();
+  await waitFor(() => {
+    expect(screen.getByText("Active task")).toBeInTheDocument();
+    expect(screen.queryByText("Completed task")).not.toBeInTheDocument();
+  });
+
+  // Filter completed
+  await userEvent.click(screen.getByRole("button", { name: /^completed$/i }));
+
+  await waitFor(() => {
+    expect(screen.getByText("Completed task")).toBeInTheDocument();
+    expect(screen.queryByText("Active task")).not.toBeInTheDocument();
+  });
 });
 
 test("user can delete a todo", async () => {
-  renderWithProviders();
+  renderWithProviders({ route: "/", authenticated: true });
 
   const input = await screen.findByPlaceholderText(/create a new todo/i);
   await userEvent.type(input, "Task to delete{enter}");
 
-  const todo = await screen.findByText("Task to delete");
-  expect(todo).toBeInTheDocument();
+  const todoText = await screen.findByText("Task to delete");
+  const deleteButton = within(todoText.closest("li")!).getByLabelText(
+    "Delete todo",
+  );
 
-  const deleteButton = todo.closest("li")?.querySelector("button");
-  expect(deleteButton).toBeTruthy();
+  await userEvent.click(deleteButton);
 
-  await userEvent.click(deleteButton!);
-
-  expect(screen.queryByText("Task to delete")).not.toBeInTheDocument();
+  await waitFor(() => {
+    expect(screen.queryByText("Task to delete")).not.toBeInTheDocument();
+  });
 });
 
 test("user can clear completed todos", async () => {
-  renderWithProviders();
+  renderWithProviders({ route: "/", authenticated: true });
 
   const input = await screen.findByPlaceholderText(/create a new todo/i);
 
+  // Add Active task
   await userEvent.type(input, "Task 1{enter}");
+  await screen.findByText("Task 1");
+
+  // Add Completed task
   await userEvent.type(input, "Task 2{enter}");
+  await screen.findByText("Task 2");
 
-  const checkboxes = await screen.findAllByRole("checkbox");
-  await userEvent.click(checkboxes[0]); // complete first
+  // Toggle second todo
+  const completedTodo = await screen.findByText("Task 1");
+  const completedItem = completedTodo.closest("li")!;
+  const toggle = within(completedItem).getByLabelText("Toggle todo");
 
-  await userEvent.click(
-    screen.getByRole("button", { name: /clear completed/i }),
-  );
+  await userEvent.click(toggle);
 
-  expect(screen.queryByText("Task 1")).not.toBeInTheDocument();
-  expect(screen.getByText("Task 2")).toBeInTheDocument();
+  const footer = screen.getByText(/items left/i).closest("footer")!;
+  const clearButton = within(footer).getByText(/clear completed/i);
+
+  await userEvent.click(clearButton);
+
+  await waitFor(() => {
+    expect(screen.queryByText("Task 1")).not.toBeInTheDocument();
+    expect(screen.getByText("Task 2")).toBeInTheDocument();
+  });
 });
-
-/*
-test("shows correct number of remaining items", async () => {
-  renderWithProviders();
-
-  const input = await screen.findByPlaceholderText(/create a new todo/i);
-
-  await userEvent.type(input, "Task A{enter}");
-  await userEvent.type(input, "Task B{enter}");
-
-  const checkbox = (await screen.findAllByRole("checkbox"))[0];
-  await userEvent.click(checkbox);
-
-  expect(screen.getByText(/1 items left/i)).toBeInTheDocument();
-});
-*/

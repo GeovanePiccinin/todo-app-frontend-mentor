@@ -63,7 +63,7 @@ export default function LoginPage() {
         <p className="mt-6 text-sm text-(--color-muted)">
           Test credentials:
           <br />
-          <strong>admin@test.com / 123</strong>
+          <strong>teste@email.com, teste123456</strong>
         </p>
       </div>
     </main>

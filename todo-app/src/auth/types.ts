@@ -9,3 +9,11 @@ export interface AuthContextValue {
   logout(): void;
   isAuthenticated: boolean;
 }
+
+export interface AuthService {
+  login(
+    email: string,
+    password: string,
+  ): Promise<{ id: string; email: string }>;
+  logout(): Promise<void>;
+}

@@ -19,7 +19,7 @@ export const handlers = [
       password: string;
     };
 
-    if (body.email === "admin@test.com" && body.password === "123") {
+    if (body.email === "teste@email.com" && body.password === "teste123456") {
       isAuthenticated = true;
       return HttpResponse.json({ ok: true });
     }
@@ -67,3 +67,15 @@ export const handlers = [
     return new HttpResponse(null, { status: 204 });
   }),
 ];
+
+export function resetTestState() {
+  isAuthenticated = false;
+  todos = [
+    {
+      id: "1",
+      text: "Learn Testing",
+      completed: false,
+      createdAt: new Date().toISOString(),
+    },
+  ];
+}

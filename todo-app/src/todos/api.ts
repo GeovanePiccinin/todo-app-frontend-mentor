@@ -2,6 +2,10 @@ import type { Todo } from "./types";
 
 let todos: Todo[] = [];
 
+export function resetTodos() {
+  todos = [];
+}
+
 function delay(ms = 300) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -24,10 +28,22 @@ export const todoApi = {
     return newTodo;
   },
   async toggleTodo(id: string): Promise<Todo> {
-    await delay();
+    console.log("toggling todo: " + id);
+    console.log("todos: " + JSON.stringify(todos));
+
+    //await delay();
+
+    console.log("after delay");
+
     const todo = todos.find((t) => t.id === id);
+
+    console.log("todo found: " + todo);
+
     if (!todo) throw new Error("Todo not found");
     todo.completed = !todo.completed;
+
+    console.log("todos em api", JSON.stringify(todos));
+
     return { ...todo };
   },
   async deleteTodo(id: string): Promise<void> {

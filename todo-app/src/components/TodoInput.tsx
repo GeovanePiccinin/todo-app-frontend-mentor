@@ -24,7 +24,7 @@ export function TodoInput({ onAdd }: TodoInputProps) {
       <input
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Create a new todo..."
+        placeholder="create a new todo"
         className="flex-1 bg-transparent outline-none placeholder:text-(--color-muted)"
       />
     </form>

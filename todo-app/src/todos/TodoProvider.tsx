@@ -32,6 +32,8 @@ export function TodoProvider({ children }: { children: React.ReactNode }) {
   }
 
   async function toggleTodo(id: string) {
+    console.log("todo em toggleTodo context", id);
+
     const updated = await todoApi.toggleTodo(id);
     setTodos((prev) => prev.map((t) => (t.id === id ? updated : t)));
   }
