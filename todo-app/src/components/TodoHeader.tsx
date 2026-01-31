@@ -1,7 +1,7 @@
-import { useTheme } from "../theme/useTheme";
+import { useThemeStore } from "../store/useThemeStore";
 
 export function TodoHeader() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme } = useThemeStore();
 
   return (
     <header className="flex items-center justify-between mb-8">
@@ -10,7 +10,7 @@ export function TodoHeader() {
       <button
         type="button"
         aria-label="Toggle theme"
-        onClick={toggleTheme}
+        onClick={() => toggleTheme()}
         className="
           h-6 w-6
           bg-center bg-no-repeat bg-contain

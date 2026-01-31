@@ -1,18 +1,18 @@
 import type { TodoFilter } from "../todos/types";
+import { useClearCompletedTodos } from "../todos/useTodos";
 
 type TodoFooterProps = {
   itemsLeft: number;
   filter: TodoFilter;
   onFilterChange: (filter: TodoFilter) => void;
-  onClearCompleted: () => void;
 };
 
 export function TodoFooter({
   itemsLeft,
   filter,
   onFilterChange,
-  onClearCompleted,
 }: TodoFooterProps) {
+  const { mutate: clearCompleted } = useClearCompletedTodos();
   return (
     <footer
       className="
@@ -41,7 +41,10 @@ export function TodoFooter({
         ))}
       </div>
 
-      <button onClick={onClearCompleted} className="hover:text-(--color-text)">
+      <button
+        onClick={() => clearCompleted()}
+        className="hover:text-(--color-text)"
+      >
         Clear completed
       </button>
     </footer>

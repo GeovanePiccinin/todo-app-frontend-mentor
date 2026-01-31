@@ -1,9 +1,9 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { renderWithProviders } from "../../tests/renderWithProviders";
+import { RenderWithProviders } from "../../tests/renderWithProviders";
 
 test("user can log in with valid credentials", async () => {
-  renderWithProviders({ route: "/login" });
+  RenderWithProviders({ route: "/login", authenticated: false });
 
   await userEvent.type(
     await screen.findByPlaceholderText(/email/i),
@@ -22,7 +22,7 @@ test("user can log in with valid credentials", async () => {
 });
 
 test("shows error on invalid credentials", async () => {
-  renderWithProviders({ route: "/login" });
+  RenderWithProviders({ route: "/login" });
 
   await userEvent.type(
     await screen.findByPlaceholderText(/email/i),

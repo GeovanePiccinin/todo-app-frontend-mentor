@@ -1,9 +1,9 @@
 import { screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { renderWithProviders } from "../../tests/renderWithProviders";
+import { RenderWithProviders } from "../../tests/renderWithProviders";
 
 test("user can add and complete a todo", async () => {
-  renderWithProviders({ route: "/", authenticated: true });
+  RenderWithProviders({ route: "/", authenticated: true });
 
   const input = await screen.findByPlaceholderText(/create a new todo/i);
   await userEvent.type(input, "Write tests{enter}");
@@ -20,7 +20,7 @@ test("user can add and complete a todo", async () => {
 });
 
 test("user can filter todos by status", async () => {
-  renderWithProviders({ route: "/", authenticated: true });
+  RenderWithProviders({ route: "/", authenticated: true });
 
   const input = await screen.findByPlaceholderText(/create a new todo/i);
 
@@ -62,7 +62,7 @@ test("user can filter todos by status", async () => {
 });
 
 test("user can delete a todo", async () => {
-  renderWithProviders({ route: "/", authenticated: true });
+  RenderWithProviders({ route: "/", authenticated: true });
 
   const input = await screen.findByPlaceholderText(/create a new todo/i);
   await userEvent.type(input, "Task to delete{enter}");
@@ -80,7 +80,7 @@ test("user can delete a todo", async () => {
 });
 
 test("user can clear completed todos", async () => {
-  renderWithProviders({ route: "/", authenticated: true });
+  RenderWithProviders({ route: "/", authenticated: true });
 
   const input = await screen.findByPlaceholderText(/create a new todo/i);
 

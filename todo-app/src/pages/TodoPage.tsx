@@ -2,38 +2,31 @@ import { TodoHeader } from "../components/TodoHeader";
 import { TodoInput } from "../components/TodoInput";
 import { TodoList } from "../components/TodoList";
 import { FilterBar } from "../components/FilterBar";
+import { useFilterStore } from "../store/useFilterStore";
 import { useTodos } from "../todos/useTodos";
 
 export default function TodoPage() {
-  const {
-    filteredTodos,
-    addTodo,
-    toggleTodo,
-    deleteTodo,
-    clearCompleted,
-    setFilter,
-    filter,
-  } = useTodos();
+  const { filter, setFilter } = useFilterStore();
+  const { data: todos = [] } = useTodos();
+
+  const visibleTodos = todos.filter((t) => {
+    if (filter === "active") return !t.completed;
+    if (filter === "completed") return t.completed;
+    return true;
+  });
 
   return (
     <main className="relative z-10 flex justify-center px-4">
       <div className="w-full max-w-135 mt-20 space-y-6">
         <TodoHeader />
-
-        <TodoInput onAdd={addTodo} />
-
+        <TodoInput />
         <TodoList
-          todos={filteredTodos}
-          itemsLeft={filteredTodos.filter((t) => !t.completed).length}
+          todos={visibleTodos}
+          itemsLeft={visibleTodos.filter((t) => !t.completed).length}
           filter={filter}
           onFilterChange={setFilter}
-          onToggle={toggleTodo}
-          onDelete={deleteTodo}
-          onClearCompleted={clearCompleted}
         />
-
         <FilterBar value={filter} onChange={setFilter} />
-
         <p className="text-center text-sm text-(--color-muted)">
           Drag and drop to reorder list
         </p>

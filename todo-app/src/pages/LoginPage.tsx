@@ -1,9 +1,9 @@
 import { type FormEvent, useState } from "react";
-import { useAuth } from "../auth/useAuth";
+import { useAuthStore } from "../store/useAuthStore";
 import { useNavigate } from "react-router-dom";
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const login = useAuthStore((s) => s.login);
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");

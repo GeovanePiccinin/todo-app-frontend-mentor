@@ -1,13 +1,14 @@
 import clsx from "clsx";
 import type { Todo } from "../todos/types";
+import { useDeleteTodo, useToggleTodo } from "../todos/useTodos";
 
 type TodoItemProps = {
   todo: Todo;
-  onToggle: (id: string) => void;
-  onDelete: (id: string) => void;
 };
 
-export function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
+export function TodoItem({ todo }: TodoItemProps) {
+  const { mutate: deleteTodo } = useDeleteTodo();
+  const { mutate: toggleTodo } = useToggleTodo();
   return (
     <li
       className="
@@ -19,7 +20,7 @@ export function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
       {/* Checkbox */}
       <button
         aria-label="Toggle todo"
-        onClick={() => onToggle(todo.id)}
+        onClick={() => toggleTodo(todo.id)}
         className={clsx(
           "relative h-5 w-5 rounded-full border flex items-center justify-center",
           todo.completed
@@ -53,7 +54,7 @@ export function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
       {/* Delete */}
       <button
         aria-label="Delete todo"
-        onClick={() => onDelete(todo.id)}
+        onClick={() => deleteTodo(todo.id)}
         className="
           absolute right-5
           opacity-0 scale-90

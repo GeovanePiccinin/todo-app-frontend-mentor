@@ -1,9 +1,8 @@
-import { render } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider, createMemoryRouter } from "react-router-dom";
-import { AuthProvider } from "../auth/AuthProvider";
-import { TodoProvider } from "../todos/TodoProvider";
-import { ThemeProvider } from "../theme/ThemeProvider";
-import { routes } from "../app/routes"; // IMPORTANT: use route objects, not router
+import { render } from "@testing-library/react";
+import { routes } from "../app/routes";
+import { useAuthStore } from "../store/useAuthStore";
 
 type RenderOptions = {
   route?: string;
@@ -11,25 +10,32 @@ type RenderOptions = {
   theme?: "light" | "dark";
 };
 
-export function renderWithProviders({
+export function RenderWithProviders({
   route = "/",
   authenticated = false,
 }: RenderOptions = {}) {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: false,
+      },
+    },
+  });
+
+  if (authenticated) {
+    useAuthStore.setState({
+      user: { id: "1", email: "test@email.com" },
+      isAuthenticated: true,
+    });
+  }
+
   const router = createMemoryRouter(routes, {
     initialEntries: [route],
   });
 
   return render(
-    <ThemeProvider>
-      <AuthProvider
-        initialUser={
-          authenticated ? { id: "teste", email: "teste@email.com" } : null
-        }
-      >
-        <TodoProvider>
-          <RouterProvider router={router} />
-        </TodoProvider>
-      </AuthProvider>
-    </ThemeProvider>,
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>,
   );
 }

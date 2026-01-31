@@ -1,16 +1,14 @@
 import { useState, type FormEvent } from "react";
+import { useCreateTodo } from "../todos/useTodos";
 
-type TodoInputProps = {
-  onAdd: (text: string) => Promise<void>;
-};
-
-export function TodoInput({ onAdd }: TodoInputProps) {
+export function TodoInput() {
+  const { mutate: createTodo } = useCreateTodo();
   const [text, setText] = useState("");
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!text.trim()) return;
-    await onAdd(text.trim());
+    createTodo(text.trim());
     setText("");
   }
 

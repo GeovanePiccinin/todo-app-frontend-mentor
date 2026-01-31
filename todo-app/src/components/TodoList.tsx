@@ -7,9 +7,6 @@ type TodoListProps = {
   itemsLeft: number;
   filter: TodoFilter;
   onFilterChange: (filter: TodoFilter) => void;
-  onToggle: (id: string) => void;
-  onDelete: (id: string) => void;
-  onClearCompleted: () => void;
 };
 
 export function TodoList({
@@ -17,20 +14,12 @@ export function TodoList({
   itemsLeft,
   filter,
   onFilterChange,
-  onToggle,
-  onDelete,
-  onClearCompleted,
 }: TodoListProps) {
   return (
     <section className="overflow-hidden rounded-md bg-(--color-surface) shadow">
       <ul>
         {todos.map((todo) => (
-          <TodoItem
-            key={todo.id}
-            todo={todo}
-            onToggle={onToggle}
-            onDelete={onDelete}
-          />
+          <TodoItem key={todo.id} todo={todo} />
         ))}
       </ul>
 
@@ -38,7 +27,6 @@ export function TodoList({
         itemsLeft={itemsLeft}
         filter={filter}
         onFilterChange={onFilterChange}
-        onClearCompleted={onClearCompleted}
       />
     </section>
   );
