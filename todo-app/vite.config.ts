@@ -15,6 +15,6 @@ export default defineConfig({
     // Simulates a browser environment
     environment: "jsdom",
     // Path to setup file (for extending expect, etc.)
-    setupFiles: ["./src/tests/setup.ts"],
+    setupFiles: ["./src/mocks/setup.ts"],
   },
 });

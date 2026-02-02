@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { useCreateTodo } from "../todos/useTodos";
+import { useTodosDomain } from "../todos/application/useTodosDomain";
 
 export function TodoInput() {
-  const { mutate: createTodo } = useCreateTodo();
+  const { createTodo } = useTodosDomain();
   const [text, setText] = useState("");
 
   async function handleSubmit(e: FormEvent) {

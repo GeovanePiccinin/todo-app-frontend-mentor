@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { RenderWithProviders } from "../../tests/renderWithProviders";
+import { RenderWithProviders } from "../../tests/RenderWithProviders";
 
 test("user can log in with valid credentials", async () => {
   RenderWithProviders({ route: "/login", authenticated: false });
@@ -18,7 +18,9 @@ test("user can log in with valid credentials", async () => {
   await userEvent.click(screen.getByRole("button", { name: /login/i }));
 
   // Assert navigation to Todo page
-  expect(await screen.findByText(/loading/i)).toBeInTheDocument();
+  expect(
+    await screen.findByPlaceholderText(/create a new todo/i),
+  ).toBeInTheDocument();
 });
 
 test("shows error on invalid credentials", async () => {

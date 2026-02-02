@@ -1,6 +1,6 @@
 import { screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { RenderWithProviders } from "../../tests/renderWithProviders";
+import { RenderWithProviders } from "../../tests/RenderWithProviders";
 
 test("user can add and complete a todo", async () => {
   RenderWithProviders({ route: "/", authenticated: true });

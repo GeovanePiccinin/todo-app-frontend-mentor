@@ -8,8 +8,8 @@ import {
   useCreateTodo,
   useToggleTodo,
   useClearCompletedTodos,
-} from "../useTodos";
-import { resetTodos } from "../api";
+} from "../hooks/useTodos";
+import { todoApi } from "../infra/todoApi";
 
 function useTodosTestHarness() {
   return {
@@ -31,7 +31,7 @@ function setup() {
 describe("useTodos (integration with React Query)", () => {
   beforeEach(() => {
     localStorage.clear();
-    resetTodos();
+    todoApi.resetTodos();
   });
 
   test("adds a new todo", async () => {

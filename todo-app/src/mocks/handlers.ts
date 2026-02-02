@@ -1,5 +1,5 @@
-import { http, HttpResponse } from "msw";
-import type { Todo } from "../todos/types";
+import { http, HttpResponse, delay } from "msw";
+import type { Todo } from "../todos/domain/todo.entity";
 
 let isAuthenticated = false;
 
@@ -27,11 +27,11 @@ export const handlers = [
     return new HttpResponse("Unauthorized", { status: 401 });
   }),
 
-  http.get("/todos", () => {
+  http.get("/todos", async () => {
     if (!isAuthenticated) {
       return new HttpResponse("Unauthorized", { status: 401 });
     }
-
+    await delay(1000);
     return HttpResponse.json(todos);
   }),
 

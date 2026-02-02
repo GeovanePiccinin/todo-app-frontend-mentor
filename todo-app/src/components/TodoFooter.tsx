@@ -1,5 +1,5 @@
 import type { TodoFilter } from "../todos/types";
-import { useClearCompletedTodos } from "../todos/useTodos";
+import { useTodosDomain } from "../todos/application/useTodosDomain";
 
 type TodoFooterProps = {
   itemsLeft: number;
@@ -12,7 +12,7 @@ export function TodoFooter({
   filter,
   onFilterChange,
 }: TodoFooterProps) {
-  const { mutate: clearCompleted } = useClearCompletedTodos();
+  const { clearCompleted } = useTodosDomain();
   return (
     <footer
       className="

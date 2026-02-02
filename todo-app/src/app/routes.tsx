@@ -1,32 +1,31 @@
-import { type RouteObject, redirect } from "react-router-dom";
-import { lazy, Suspense } from "react";
+import { type RouteObject } from "react-router-dom";
+import { lazy } from "react";
+import { RootLayout } from "./RootLayout";
 import { ProtectedRoute } from "./ProtectedRoute";
-import { PageLoader } from "./PageLoader";
+
+import { RouteErrorFallback } from "../shared/RouteErrorFallback";
 
 const LoginPage = lazy(() => import("../pages/LoginPage"));
 const TodoPage = lazy(() => import("../pages/TodoPage"));
 
 export const routes: RouteObject[] = [
   {
-    path: "/login",
-    element: (
-      <Suspense fallback={<PageLoader />}>
-        <LoginPage />
-      </Suspense>
-    ),
-  },
-  {
     path: "/",
-    element: (
-      <ProtectedRoute>
-        <Suspense fallback={<PageLoader />}>
-          <TodoPage />
-        </Suspense>
-      </ProtectedRoute>
-    ),
-  },
-  {
-    path: "*",
-    loader: () => redirect("/"),
+    element: <RootLayout />,
+    errorElement: <RouteErrorFallback />,
+    children: [
+      {
+        path: "login",
+        element: <LoginPage />,
+      },
+      {
+        index: true,
+        element: (
+          <ProtectedRoute>
+            <TodoPage />
+          </ProtectedRoute>
+        ),
+      },
+    ],
   },
 ];

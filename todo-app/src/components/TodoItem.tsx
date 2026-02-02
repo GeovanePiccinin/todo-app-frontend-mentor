@@ -1,14 +1,14 @@
 import clsx from "clsx";
 import type { Todo } from "../todos/types";
-import { useDeleteTodo, useToggleTodo } from "../todos/useTodos";
+import { useTodosDomain } from "../todos/application/useTodosDomain";
 
 type TodoItemProps = {
   todo: Todo;
 };
 
 export function TodoItem({ todo }: TodoItemProps) {
-  const { mutate: deleteTodo } = useDeleteTodo();
-  const { mutate: toggleTodo } = useToggleTodo();
+  const { deleteTodo, toggleTodo } = useTodosDomain();
+
   return (
     <li
       className="
