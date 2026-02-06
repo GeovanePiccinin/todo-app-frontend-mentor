@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafafa;
+  --card: #ffffff;
+  --border: #e3e4f1;
+  --text-primary: #494c6b;
+  --text-secondary: #9495a5;
+}
+
+/* Dark Theme */
+.dark {
+  --background: #171823;
+  --card: #25273c;
+  --border: #393a4b;
+  --text-primary: #c8cbe7;
+  --text-secondary: #5b5e7e;
+}
+
+body {
+  background: var(--background);
+}
